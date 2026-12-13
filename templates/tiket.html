@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<div class="card" style="max-width:520px;margin:0 auto;text-align:center">
+<h1 style="color:var(--ok)">✓ Pesanan Berhasil Diajukan</h1><p class="sub">Tiket otomatis telah diterbitkan.</p>
+<div style="background:#EFF6FF;padding:16px;border-radius:10px"><small>No. Tiket</small><div class="big" style="color:var(--p)">#REQ-{{'%04d'%r.id}}</div></div>
+<table style="text-align:left;margin:12px 0"><tr><th>Barang</th><th>Jml</th><th>Rak</th></tr>{% for i in it %}<tr><td>{{i.nama}}</td><td>{{i.qty}}</td><td>{{i.rak}}</td></tr>{% endfor %}</table>
+<p style="text-align:left">Status: <span class="badge">{{r.status}}</span><br>Estimasi siap: {{r.estimasi}}<br>Titik temu: {{r.titik}}</p>
+<p class="sub">Langkah berikutnya: pantau status pesanan Anda.</p>
+<a class="btn" href="{{url_for('lacak',rid=r.id)}}">Lacak Pesanan</a> <a class="btn o" href="{{url_for('katalog')}}">Ke Katalog</a></div>{% endblock %}

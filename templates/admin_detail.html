@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}<p class="sub"><a href="{{url_for('admin')}}">‹ Pesanan Masuk</a> / #REQ-{{'%04d'%r.id}}</p><h1>Detail Pesanan #REQ-{{'%04d'%r.id}}</h1>
+<form method="post" class="grid" style="grid-template-columns:2fr 1fr"><div>
+<div class="card">Pemohon: <b>{{r.name}}</b> · Diajukan: {{r.created[:16].replace('T',' ')}} · Status: <span class="badge">{{r.status}}</span>{% if r.catatan %}<br>Catatan: {{r.catatan}}{% endif %}</div>
+<div class="card" style="padding:0"><table><tr><th>Barang</th><th>Jumlah Diminta</th><th>Stok Sistem</th><th>Stok Cukup?</th><th>No. Rak</th></tr>
+{% for i in it %}<tr><td>{{i.nama}}</td><td>{{i.qty}}</td><td>{{i.stok}}</td><td class="{{'red' if i.stok<i.qty and not r.deducted}}">{{'Ya' if i.stok>=i.qty or r.deducted else 'Tidak, periksa fisik'}}</td><td>{{i.rak}}</td></tr>{% endfor %}</table></div>
+<p class="sub">Stok sistem berkurang otomatis saat status menjadi Siap Diambil.</p></div>
+<div class="card"><b>Update Status</b>{% for s in steps %}<p><label><input type="radio" name="status" value="{{s}}" style="width:auto" {{'checked' if s==r.status}}> {{s}}</label></p>{% endfor %}
+<p>Titik temu<input name="titik" value="{{r.titik}}"></p><p>Estimasi siap<input name="estimasi" value="{{r.estimasi}}"></p>
+<button class="btn" style="width:100%">Simpan Status</button><p><a class="btn o" style="width:100%;text-align:center" href="{{url_for('admin')}}">Batal</a></p></div></form>{% endblock %}

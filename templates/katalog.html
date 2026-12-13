@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}
+<div style="display:flex;justify-content:space-between"><div><h1>Katalog Barang</h1><p class="sub">Stok riil dan nomor rak dari gudang.</p></div>
+<div><a class="btn" href="{{url_for('form')}}">Keranjang ({{cart|length}})</a></div></div>
+<div class="grid g3"><div class="card">Total Barang<div class="big">{{ring.total}}</div></div><div class="card">Stok Menipis<div class="big" style="color:var(--w)">{{ring.menipis}}</div></div><div class="card">Stok Habis<div class="big" style="color:var(--b)">{{ring.habis}}</div></div></div>
+<form method="get" style="display:flex;gap:10px;margin-bottom:16px"><input name="q" value="{{q}}" placeholder="Cari nama atau kode barang..."><select name="kat" style="width:200px"><option value="">Semua kategori</option>{% for k in ['ATK','Kemasan'] %}<option {{'selected' if kat==k}}>{{k}}</option>{% endfor %}</select><button class="btn o">Cari</button></form>
+<div class="card" style="padding:0"><table><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Stok Riil</th><th>Status</th><th>No. Rak</th><th>Aksi</th></tr>
+{% for i in items %}<tr><td>{{i.kode}}</td><td><b>{{i.nama}}</b></td><td>{{i.kategori}}</td><td class="hl"><b {{'class=red' if i.stok==0}}>{{i.stok}}</b></td>
+<td><span class="badge {{i.stok|stok_status}}">{{i.stok|stok_status}}</span></td><td class="hl"><b>{{i.rak}}</b></td>
+<td><form method="post" action="{{url_for('cart_add',kode=i.kode)}}"><button class="btn o" {{'disabled' if i.stok==0}}>{{'✓ Di keranjang' if i.kode in cart else ('Stok Habis' if i.stok==0 else '+ Tambah')}}</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
