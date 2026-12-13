@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}<h1>Form Permintaan Barang</h1><p class="sub">Jumlah tidak boleh melebihi stok riil.</p>
+{% if not rows %}<div class="card">Keranjang kosong. <a href="{{url_for('katalog')}}">Kembali ke Katalog</a></div>{% else %}
+<form method="post" action="{{url_for('ajukan')}}"><div class="card" style="padding:0"><table><tr><th>Nama Barang</th><th>Stok</th><th style="width:120px">Jumlah</th><th>Rak</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.nama}}</td><td>{{r.stok}}</td><td><input type="number" name="qty_{{r.kode}}" value="{{r.qty}}" min="1" max="{{r.stok}}"></td><td>{{r.rak}}</td>
+<td><button class="btn o" formaction="{{url_for('cart_del',kode=r.kode)}}" formmethod="post" formnovalidate>Hapus</button></td></tr>{% endfor %}</table></div>
+<div class="card">Catatan untuk gudang (opsional)<textarea name="catatan" rows="3"></textarea></div>
+<div class="card">Estimasi siap: &lt; 15 menit · Titik temu: Counter Gudang</div>
+<button class="btn">Ajukan Pesanan</button> <a class="btn o" href="{{url_for('katalog')}}">Kembali ke Katalog</a></form>{% endif %}{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h1>Pesanan Saya</h1><p class="sub">Pilih Lacak untuk melihat status setiap tahap.</p>
+{% if not rows %}<div class="card" style="text-align:center"><h2>Belum ada pesanan</h2><p class="sub">Ajukan permintaan barang dari Katalog.</p><a class="btn" href="{{url_for('katalog')}}">Ke Katalog</a></div>
+{% else %}<div class="card" style="padding:0"><table><tr><th>No. Tiket</th><th>Diajukan</th><th>Jumlah Item</th><th>Estimasi Siap</th><th>Status</th><th>Aksi</th></tr>
+{% for r in rows %}<tr><td><b style="color:var(--p)">#REQ-{{'%04d'%r.id}}</b></td><td>{{r.created[:16].replace('T',' ')}}</td><td>{{r.n}} jenis</td><td>{{r.estimasi}}</td><td><span class="badge {{r.status.split()[-1]}}">{{r.status}}</span></td><td><a class="btn o" href="{{url_for('lacak',rid=r.id)}}">Lacak</a></td></tr>{% endfor %}</table></div>
+<div class="card">Status diperbarui otomatis saat admin gudang memproses pesanan Anda, jadi tidak perlu menghubungi gudang.</div>{% endif %}{% endblock %}

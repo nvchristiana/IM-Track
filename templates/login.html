@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<div class="card" style="max-width:420px;margin:60px auto"><h1>IM-Track</h1><p class="sub">Masuk dengan akun karyawan In-Mart.</p>
+<form method="post"><p>ID Karyawan<input name="emp_id" value="HO-0017" required></p>
+<p>Password<input name="password" type="password" value="password" required></p>
+<p>Masuk sebagai<select name="role"><option value="ho">Staf Pengadaan (HO)</option><option value="admin">Admin Gudang</option></select></p>
+<button class="btn" style="width:100%">Masuk</button></form>
+<p class="sub">Demo: HO-0017 (HO) atau ADM-0003 (Admin), password: password</p></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h1>Kelola Stok &amp; Nomor Rak</h1><p class="sub">Perubahan stok dan nomor rak langsung tampil di katalog HO. Baris dengan selisih ditandai kuning.</p>
+<form method="post"><div class="card" style="padding:0"><table><tr><th>Kode</th><th>Nama Barang</th><th>Stok Sistem</th><th>Stok Fisik</th><th>No. Rak</th></tr>
+{% for i in items %}<tr><td>{{i.kode}}</td><td><b>{{i.nama}}</b></td><td>{{i.stok}}</td><td style="width:140px"><input type="number" min="0" name="fisik_{{i.kode}}" value="{{i.stok}}"></td><td style="width:160px"><input name="rak_{{i.kode}}" value="{{i.rak}}"></td></tr>{% endfor %}</table></div>
+<button class="btn">Simpan Semua Perubahan</button></form>{% endblock %}

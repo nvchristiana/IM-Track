@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h1>Dashboard Pesanan Masuk</h1><p class="sub">Pesanan mendekati 10 menit belum selesai ditandai merah (batas estimasi 15 menit).</p>
+<div class="grid g4">{% for s in steps %}<div class="card">{{s}}<div class="big">{{count[s]}}</div></div>{% endfor %}</div>
+<p><a class="btn {{'o' if st}}" href="{{url_for('admin')}}">Semua ({{rows|length if not st else count.values()|sum}})</a> {% for s in steps %}<a class="btn {{'' if st==s else 'o'}}" href="{{url_for('admin',status=s)}}">{{s}}</a> {% endfor %}</p>
+<div class="card" style="padding:0"><table><tr><th>No. Tiket</th><th>Pemohon</th><th>Jumlah Item</th><th>Waktu Masuk</th><th>Status</th><th>Aksi</th></tr>
+{% for r in rows %}<tr><td><b style="color:var(--p)">#REQ-{{'%04d'%r.id}}</b></td><td>{{r.name}}</td><td>{{r.n}} jenis</td><td class="{{'red' if r.telat}}">{{r.created[11:16]}}{{' ●' if r.telat}}</td><td><span class="badge {{r.status.split()[-1]}}">{{r.status}}</span></td>
+<td><a class="btn o" href="{{url_for('admin_detail',rid=r.id)}}">{{'Lihat' if r.status=='Siap Diambil' else 'Proses'}}</a></td></tr>{% else %}<tr><td colspan="6">Belum ada pesanan masuk.</td></tr>{% endfor %}</table></div>{% endblock %}

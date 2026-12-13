@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h1>Pelacakan Pesanan #REQ-{{'%04d'%r.id}}</h1><p class="sub">Status diperbarui otomatis oleh admin gudang.</p>
+<div class="card"><div class="steps">{% for s in steps %}<div class="step {{'done' if loop.index0<idx or idx==3 else ('now' if loop.index0==idx)}}"><div class="dot">{{'✓' if loop.index0<idx or idx==3 else loop.index}}</div><b>{{s}}</b></div>{% endfor %}</div>
+<p style="text-align:center">Titik temu: <b>{{r.titik}}</b> · Estimasi siap: <b>{{r.estimasi}}</b></p></div>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><b>Info Pesanan</b><p>Pemohon: {{r.name}}<br>Diajukan: {{r.created[:16].replace('T',' ')}}<br>Status: <span class="badge">{{r.status}}</span></p></div>
+<div class="card"><b>Daftar Barang</b><table>{% for i in it %}<tr><td>{{i.nama}}</td><td>{{i.qty}}</td><td>{{i.rak}}</td></tr>{% endfor %}</table></div></div>
+<a class="btn o" href="{{url_for('katalog')}}">Kembali ke Katalog</a>{% endblock %}
